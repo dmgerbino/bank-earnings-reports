@@ -79,5 +79,50 @@
     "released": "2026-11-20",
     "headline": "The FM Bank deal lifted revenue 37%, but costs rose faster, so profit barely grew",
     "added": "2026-11-20"
+  },
+  {
+    "slug": "svbt-q3-2026",
+    "bank": "SVB&T Corporation",
+    "ticker": "SVBT",
+    "quarter": "Q3 2026",
+    "released": "2026-11-12",
+    "headline": "Profit rose 31% as revenue grew more than four times faster than costs",
+    "added": "2026-12-11"
+  },
+  {
+    "slug": "bctf-q3-2026",
+    "bank": "Bancorp 34",
+    "ticker": "BCTF",
+    "quarter": "Q3 2026",
+    "released": "2026-11-05",
+    "headline": "Profit rose 41%, but accounting items did much of the lifting, weeks before a credit union agreed to buy the bank",
+    "added": "2026-12-11"
+  },
+  {
+    "slug": "ubcp-q3-2026",
+    "bank": "United Bancorp",
+    "ticker": "UBCP",
+    "quarter": "Q3 2026",
+    "released": "2026-11-05",
+    "headline": "One borrower's $2.95M charge-off cut profit 27% in an otherwise stronger quarter",
+    "added": "2026-12-11"
+  },
+  {
+    "slug": "bsfo-q3-2026",
+    "bank": "Bank of San Francisco",
+    "ticker": "BSFO",
+    "quarter": "Q3 2026",
+    "released": "2026-11-02",
+    "headline": "Fast growth lifted profit 23%, but the margin slid to a five-quarter low",
+    "added": "2026-12-11"
+  },
+  {
+    "slug": "oakv-q3-2026",
+    "bank": "Oak View Bankshares",
+    "ticker": "OAKV",
+    "quarter": "Q3 2026",
+    "released": "2026-10-30",
+    "headline": "Profit rose 51% as the margin widened, helped by a one-time boost",
+    "added": "2026-12-11"
   }
 ]

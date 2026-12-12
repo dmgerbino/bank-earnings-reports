@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="Inter, sans-serif">
+<title>SVB&amp;T Corporation Q3 2026: Profit rose 31% as revenue grew more than four times faster than costs</title>
+<desc>Net income $3.39M, up 30.7% from Q3 2025; no analyst estimate exists. Revenue $9.45M, up 19.1%; operating expense up 4.3%. Efficiency ratio 56.2%, 8.0 points better. Return on assets 2.02%, up from 1.64%, best of three Indiana banks.</desc>
+<rect width="1080" height="1350" fill="#000000"/>
+<g id="tier-0"><text x="64" y="104" font-size="40" font-weight="600" fill="#5B9BD5">SVBT · Q3 2026 earnings</text>
+<text x="64" y="184" font-size="64" font-weight="700" fill="#F0EDEA">Profit up 31% as</text>
+<text x="64" y="260" font-size="64" font-weight="700" fill="#F0EDEA">revenue grew 4x faster</text>
+<text x="64" y="336" font-size="64" font-weight="700" fill="#F0EDEA">than costs</text>
+</g>
+<g id="tier-1">
+<rect x="40" y="376" width="1000" height="196" rx="16" fill="#0D0D0D"/>
+<text x="64" y="472" font-size="88" font-weight="700" fill="#F0EDEA">$3.39M</text>
+<text x="1016" y="468" font-size="40" font-weight="600" fill="#3DD68C" text-anchor="end">▲ +30.7% YoY</text>
+<text x="64" y="522" font-size="40" font-weight="600" fill="#F0EDEA">Q3 net income</text>
+<text x="64" y="564" font-size="40" font-weight="400" fill="#888580">No analyst estimate found</text>
+</g>
+<g id="tier-2">
+<rect x="40" y="588" width="1000" height="196" rx="16" fill="#0D0D0D"/>
+<text x="64" y="684" font-size="88" font-weight="700" fill="#F0EDEA">$9.45M</text>
+<text x="1016" y="680" font-size="40" font-weight="600" fill="#3DD68C" text-anchor="end">▲ +19.1% YoY</text>
+<text x="64" y="734" font-size="40" font-weight="600" fill="#F0EDEA">Revenue</text>
+<text x="64" y="776" font-size="40" font-weight="400" fill="#888580">Operating costs up only 4.3%</text>
+</g>
+<g id="tier-3">
+<rect x="40" y="800" width="1000" height="196" rx="16" fill="#0D0D0D"/>
+<text x="64" y="896" font-size="88" font-weight="700" fill="#F0EDEA">56.2%</text>
+<text x="1016" y="892" font-size="40" font-weight="600" fill="#3DD68C" text-anchor="end">▼ 8.0 pts, better</text>
+<text x="64" y="946" font-size="40" font-weight="600" fill="#F0EDEA">Efficiency ratio</text>
+<text x="64" y="988" font-size="40" font-weight="400" fill="#888580">Peers 51.9% and 54.8%</text>
+</g>
+<g id="tier-4">
+<rect x="40" y="1012" width="1000" height="196" rx="16" fill="#0D0D0D"/>
+<text x="64" y="1108" font-size="88" font-weight="700" fill="#F0EDEA">2.02%</text>
+<text x="1016" y="1104" font-size="40" font-weight="600" fill="#3DD68C" text-anchor="end">▲ from 1.64%</text>
+<text x="64" y="1158" font-size="40" font-weight="600" fill="#F0EDEA">Return on assets</text>
+<text x="64" y="1200" font-size="40" font-weight="400" fill="#888580">Margin 3.83%, lowest of 3</text>
+</g>
+<line x1="64" y1="1248" x2="1016" y2="1248" stroke="#1F1F1F" stroke-width="2"/>
+<text x="64" y="1300" font-size="32" fill="#888580">Source: SVB&amp;T Q3 2026 earnings release</text>
+<text x="1016" y="1300" font-size="32" fill="#888580" text-anchor="end">dmgerbino.com</text>
+</svg>
