@@ -25,6 +25,8 @@
 .pub-vids figcaption{font-size:.875rem;color:var(--muted,#5A626C);margin-top:6px}
 .pub-img img{display:block;width:100%;max-width:520px;height:auto;border-radius:10px;border:1px solid var(--rule,var(--border,#DDE1E6))}
 .pub-dl{font-size:.875rem;color:var(--muted,#5A626C);line-height:1.8}
+.pub-foot{max-width:46rem;margin:2.5rem auto 0;padding:1rem 16px 3rem;border-top:1px solid var(--rule,var(--border,#DDE1E6));font:.875rem/1.6 var(--sans,system-ui,-apple-system,sans-serif);color:var(--muted,#5A626C)}
+.pub-foot a{color:var(--accent,var(--brand,#2A6DB0))}
 </style><nav class="pub-nav"><a href="../">← All bank earnings reports</a></nav>
 
 <title>OptimumBank Q3 2026</title>
@@ -659,4 +661,5 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
 document.getElementById("theme").addEventListener("click",()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.theme=cur=="dark"?"light":"dark";draw()});
 </script>
 
+<!-- pub:foot --><footer class="pub-foot"><a href="../">All bank earnings reports</a> · <a href="../changes.html">Changes to this site</a> · Not investment advice.</footer><!-- /pub:foot -->
 </body></html>

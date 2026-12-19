@@ -26,9 +26,17 @@ the Inter font); its price line comes from data/prices/<TICKER>.csv.
 Every page's Method and sources section is rendered from templates/method-and-sources.html,
 so all banks share PNC's layout: one method paragraph, a bulleted list of named source links,
 then "Not investment advice." on its own line.
+
+Every public change goes on the Changes page (changes.html), built from changes.json and linked
+from the footer of every page. `add` and `method` log their own line; `og` and `build` need
+--change "..." (or --no-change when visitors would see nothing new). For a hand edit, log it:
+  python3 scripts/publish.py log --kind fix --slug bctf-q3-2026 --text "Plain one-line summary."
+Before pushing, `python3 scripts/publish.py check-changes` fails if public files changed but
+changes.json did not.
 """
-import argparse, html, json, os, re, shutil, sys
-from datetime import date
+import argparse, html, json, os, re, shutil, subprocess, sys
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "reports.json")
@@ -40,6 +48,16 @@ MEDIA_EXT = (".mp4", ".srt", ".png", ".svg", ".jpg", ".webp")
 MAX_BYTES = 50 * 1024 * 1024
 METHOD_TEMPLATE = os.path.join(ROOT, "templates", "method-and-sources.html")
 METHOD_MARK = ("<!-- pub:method -->", "<!-- /pub:method -->")
+CHANGES = os.path.join(ROOT, "changes.json")
+CHANGE_KINDS = {"report": "New report", "update": "Update", "fix": "Fix", "site": "Site"}
+# Files that never reach visitors; a change to anything else must be logged in changes.json.
+PRIVATE_PATHS = ("README.md", "scripts/", "templates/", ".github/", ".gitignore")
+ET = ZoneInfo("America/New_York")
+
+
+def today():
+    """Today's date in U.S. Eastern time, so dates match the publishing day David sees."""
+    return datetime.now(ET).date().isoformat()
 
 
 def load():
@@ -109,7 +127,11 @@ PUB_CSS = """<style>
 .pub-vids figcaption{font-size:.875rem;color:var(--muted,#5A626C);margin-top:6px}
 .pub-img img{display:block;width:100%;max-width:520px;height:auto;border-radius:10px;border:1px solid var(--rule,var(--border,#DDE1E6))}
 .pub-dl{font-size:.875rem;color:var(--muted,#5A626C);line-height:1.8}
+.pub-foot{max-width:46rem;margin:2.5rem auto 0;padding:1rem 16px 3rem;border-top:1px solid var(--rule,var(--border,#DDE1E6));font:.875rem/1.6 var(--sans,system-ui,-apple-system,sans-serif);color:var(--muted,#5A626C)}
+.pub-foot a{color:var(--accent,var(--brand,#2A6DB0))}
 </style>"""
+PUB_FOOT = ('<!-- pub:foot --><footer class="pub-foot"><a href="../">All bank earnings reports</a> · '
+            '<a href="../changes.html">Changes to this site</a> · Not investment advice.</footer><!-- /pub:foot -->')
 
 
 def render_method(method, sources):
@@ -190,6 +212,11 @@ def build_page(slug, row):
         if 0 <= h < i + 400:
             end = h + len("</header>")
         src = src[:end] + "\n" + block + src[end:]
+    b = [m.start() for m in re.finditer(r"</body>", src, re.I)]
+    if b:
+        src = src[:b[-1]] + PUB_FOOT + "\n" + src[b[-1]:]
+    else:
+        src += "\n" + PUB_FOOT + "\n"
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(src)
 
 
@@ -266,7 +293,21 @@ def build_index(rows):
 <meta name="description" content="{SITE_DESC}">
 {og_tags(SITE_TITLE, SITE_DESC, SITE_URL, SITE_URL + "og.png?v=" + card_version(), "Bank Earnings Reports by @dmgerbino", "website")}
 <style>
-:root{{--bg:#F6F7F9;--surface:#FFFFFF;--fg:#11161C;--muted:#56606C;--rule:#D9DEE4;--accent:#2A6DB0;color-scheme:light}}
+{SITE_CSS}
+</style></head><body><main>
+<h1>{SITE_TITLE}</h1>
+<p class="sub">Quarterly results from U.S. banks. Each report compares the quarter with estimates and peers, with an infographic and a short narrated video. Newest first.</p>
+<ul>
+{chr(10).join(cards)}
+</ul>
+<footer>By <a href="https://dmgerbino.com">dmgerbino.com</a> · <a href="changes.html">Changes to this site</a> · Not investment advice.</footer>
+</main></body></html>
+"""
+    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page)
+    open(os.path.join(ROOT, ".nojekyll"), "w").close()
+
+
+SITE_CSS_SRC = """:root{{--bg:#F6F7F9;--surface:#FFFFFF;--fg:#11161C;--muted:#56606C;--rule:#D9DEE4;--accent:#2A6DB0;color-scheme:light}}
 @media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{--bg:#000000;--surface:#0D0F12;--fg:#F0EDEA;--muted:#A39F99;--rule:#25292E;--accent:#5B9BD5;color-scheme:dark}}}}
 :root[data-theme="dark"]{{--bg:#000000;--surface:#0D0F12;--fg:#F0EDEA;--muted:#A39F99;--rule:#25292E;--accent:#5B9BD5;color-scheme:dark}}
 *{{box-sizing:border-box}}
@@ -284,18 +325,111 @@ img,.ph{{flex:none;width:72px;height:90px;border-radius:8px;object-fit:cover;bac
 .mt{{color:var(--muted);font-size:.875rem}}
 .hl{{margin-top:4px;line-height:1.4}}
 footer{{margin-top:2.5rem;color:var(--muted);font-size:.875rem}}
-footer a{{color:var(--accent)}}
+footer a{{color:var(--accent)}}"""
+SITE_CSS = SITE_CSS_SRC.replace("{{", "{").replace("}}", "}")
+
+
+# ---- Changes page -------------------------------------------------------------------------
+
+def load_changes():
+    if not os.path.exists(CHANGES):
+        return []
+    return json.load(open(CHANGES, encoding="utf-8"))
+
+
+def log_change(text, kind="site", slug=None, when=None):
+    """Append one dated line to changes.json. Oldest first in the file; the page shows newest first."""
+    text = " ".join((text or "").split())
+    if not text:
+        sys.exit("A change needs a plain-English one-line summary.")
+    if kind not in CHANGE_KINDS:
+        sys.exit(f"--kind must be one of: {', '.join(CHANGE_KINDS)}")
+    when = when or today()
+    if not re.match(r"\d{4}-\d{2}-\d{2}$", when):
+        sys.exit(f"--date must be YYYY-MM-DD, got: {when}")
+    if slug and not os.path.isdir(os.path.join(ROOT, slug)):
+        sys.exit(f"No {slug}/ folder in the repo.")
+    rows = load_changes()
+    entry = {"date": when, "kind": kind, "text": text}
+    if slug:
+        entry["slug"] = slug
+    if any(r == entry for r in rows):
+        return
+    rows.append(entry)
+    with open(CHANGES, "w", encoding="utf-8") as f:
+        json.dump(rows, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    print(f"Logged change ({when}): {text}")
+
+
+def build_changes():
+    rows = load_changes()
+    order = sorted(range(len(rows)), key=lambda i: (rows[i]["date"], i), reverse=True)
+    groups, sections = {}, []
+    for i in order:
+        groups.setdefault(rows[i]["date"], []).append(rows[i])
+    for d, items in groups.items():
+        lis = []
+        for r in items:
+            t = html.escape(r["text"], quote=False)
+            if r.get("slug"):
+                t = f'<a href="{html.escape(r["slug"], quote=True)}/">{t}</a>'
+            lis.append(f'<li><span class="kd kd-{r["kind"]}">{CHANGE_KINDS[r["kind"]]}</span>'
+                       f'<span class="ct">{t}</span></li>')
+        sections.append(f'<section aria-labelledby="d{d}"><h2 id="d{d}"><time datetime="{d}">{fmt_date(d)}</time></h2>'
+                        f'<ul class="chg">\n' + "\n".join(lis) + "\n</ul></section>")
+    title = f"Changes · {SITE_TITLE}"
+    desc = "Every public change to the Bank Earnings Reports site, newest first."
+    page = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+{og_tags(title, desc, SITE_URL + "changes.html", SITE_URL + "og.png?v=" + card_version(), "Bank Earnings Reports by @dmgerbino", "website")}
+<style>
+{SITE_CSS}
+nav{{font-weight:600;font-size:.875rem;margin:0 0 1.25rem}}
+nav a{{color:var(--accent)}}
+section{{margin:0 0 1.75rem}}
+h2{{font-size:1rem;line-height:1.3;margin:0 0 .5rem;padding-bottom:.375rem;border-bottom:1px solid var(--rule)}}
+ul.chg{{gap:10px}}
+.chg li{{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}}
+.chg li a{{display:inline;padding:0;border:0;border-radius:0;background:none;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}}
+.kd{{font-size:.75rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}}
+.ct{{line-height:1.45}}
 </style></head><body><main>
-<h1>{SITE_TITLE}</h1>
-<p class="sub">Quarterly results from U.S. banks. Each report compares the quarter with estimates and peers, with an infographic and a short narrated video. Newest first.</p>
-<ul>
-{chr(10).join(cards)}
-</ul>
-<footer>By <a href="https://dmgerbino.com">dmgerbino.com</a>. Not investment advice.</footer>
+<nav><a href="./">← All bank earnings reports</a></nav>
+<h1>Changes</h1>
+<p class="sub">Every public change to this site, newest first: new reports, corrections, fixes and design changes, down to small wording and layout fixes. Dates are U.S. Eastern time.</p>
+{chr(10).join(sections)}
+<footer>By <a href="https://dmgerbino.com">dmgerbino.com</a> · Not investment advice.</footer>
 </main></body></html>
 """
-    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page)
-    open(os.path.join(ROOT, ".nojekyll"), "w").close()
+    open(os.path.join(ROOT, "changes.html"), "w", encoding="utf-8").write(page)
+
+
+def cmd_log(a):
+    log_change(a.text, a.kind, a.slug, a.date)
+    cmd_build(None)
+
+
+def cmd_check_changes(a):
+    """Fail when files visitors can see changed (vs origin/main) but changes.json did not."""
+    def git(*args):
+        return subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True, check=True).stdout.split("\n")
+    base = a.base
+    try:
+        git("rev-parse", "--verify", base)
+    except subprocess.CalledProcessError:
+        sys.exit(f"Can't find {base}; run git fetch origin main first.")
+    changed = {f for f in git("diff", "--name-only", base) + git("ls-files", "--others", "--exclude-standard") if f}
+    public = sorted(f for f in changed
+                    if not f.startswith(PRIVATE_PATHS) and "__pycache__" not in f and f not in ("changes.json",))
+    if public and "changes.json" not in changed:
+        sys.exit("These public files changed but changes.json did not:\n  " + "\n  ".join(public[:20])
+                 + "\nLog the change: python3 scripts/publish.py log --kind fix|site|update|report "
+                   "[--slug <slug>] --text \"...\"")
+    print("Changes log is up to date." if public else "No public files changed.")
 
 
 def check_sizes():
@@ -326,18 +460,25 @@ def cmd_add(a):
         set_method(a.slug, a.method, a.source)
     elif METHOD_MARK[0] not in open(os.path.join(d, "report.html"), encoding="utf-8").read():
         sys.exit("Give --method and --source so the page uses the Method and sources template.")
-    set_og_spec(a)
-    today = date.today().isoformat()
-    row = {"slug": a.slug, "bank": a.bank, "ticker": a.ticker, "quarter": a.quarter,
-           "released": a.released, "headline": a.headline, "added": today}
     old = next((r for r in rows if r["slug"] == a.slug), None)
+    if old and not a.change:
+        sys.exit(f"{a.slug} is already on the site. Say what changed for the Changes page: "
+                 f'--change "Corrected ... on the {a.bank} ({a.ticker}) {a.quarter} page."')
+    set_og_spec(a)
+    now = today()
+    row = {"slug": a.slug, "bank": a.bank, "ticker": a.ticker, "quarter": a.quarter,
+           "released": a.released, "headline": a.headline, "added": now}
     if old:  # a redone report keeps its first-published date
-        row["added"] = old.get("added", today)
-        if row["added"] != today:
-            row["updated"] = today
+        row["added"] = old.get("added", now)
+        if row["added"] != now:
+            row["updated"] = now
     rows = [r for r in rows if r["slug"] != a.slug] + [row]
     save(rows)
     render_cards(rows, slugs=[a.slug])
+    if old:
+        log_change(a.change, "update", a.slug)
+    else:
+        log_change(a.change or f"Added the {a.bank} ({a.ticker}) {a.quarter} report.", "report", a.slug)
     cmd_build(None)
 
 
@@ -374,20 +515,38 @@ def cmd_method(a):
     if not os.path.exists(os.path.join(ROOT, a.slug, "report.html")):
         sys.exit(f"No {a.slug}/report.html in the repo.")
     set_method(a.slug, a.method, a.source)
+    row = next((r for r in load() if r["slug"] == a.slug), None)
+    name = f'{row["bank"]} ({row["ticker"]}) {row["quarter"]}' if row else a.slug
+    log_change(a.change or f"Updated the Method and sources section on the {name} page.", "update", a.slug)
     cmd_build(None)
 
 
+def need_change(a):
+    """CLI og and build must say what visitors will see change, or pass --no-change."""
+    if a.change and a.no_change:
+        sys.exit("Give --change or --no-change, not both.")
+    if not a.change and not a.no_change:
+        sys.exit('Say what visitors will see change, for the Changes page: --change "..." '
+                 "(add --kind and --change-slug if it fits), or --no-change if nothing visible changes.")
+    if a.change:
+        log_change(a.change, a.kind or "site", a.slug_for_change)
+
+
 def cmd_og(a):
+    need_change(a)
     rows = load()
     render_cards(rows, slugs=a.slug, force=not a.slug)
     cmd_build(None)
 
 
-def cmd_build(_):
+def cmd_build(a):
+    if a is not None:
+        need_change(a)
     rows = load()
     for r in rows:
         build_page(r["slug"], r)
     build_index(rows)
+    build_changes()
     check_sizes()
     print(f"Built {len(rows)} report page(s) and index.html")
 
@@ -412,15 +571,37 @@ if __name__ == "__main__":
     p.add_argument("--eps-note", dest="eps_note", help='e.g. "Beat $4.97 consensus"')
     p.add_argument("--no-eps", dest="no_eps", action="store_true", help="Drop the EPS line from the card")
     p.add_argument("--prices", help="CSV of daily closes (date,close), copied to data/prices/<TICKER>.csv")
+    p.add_argument("--change", help="Line for the Changes page. Required when redoing a bank already on the "
+                                    "site; a new bank gets \"Added the <bank> (<TICKER>) <quarter> report.\"")
     p.set_defaults(fn=cmd_add)
     q = sp.add_parser("method")
     q.add_argument("--slug", required=True)
     q.add_argument("--method", required=True)
     q.add_argument("--source", action="append", required=True)
+    q.add_argument("--change", help="Line for the Changes page (default names the page)")
     q.set_defaults(fn=cmd_method)
-    sp.add_parser("build").set_defaults(fn=cmd_build)
+
+    def change_args(x):
+        x.add_argument("--change", help="Line for the Changes page saying what visitors will see change")
+        x.add_argument("--kind", choices=list(CHANGE_KINDS), help="Default site")
+        x.add_argument("--change-slug", dest="slug_for_change", help="Bank page the change is on, if one")
+        x.add_argument("--no-change", dest="no_change", action="store_true",
+                       help="Nothing visible changes (e.g. a rebuild that writes the same pages)")
+    b = sp.add_parser("build", help="Rebuild every page from the repo")
+    change_args(b)
+    b.set_defaults(fn=cmd_build)
     o = sp.add_parser("og", help="Re-render share cards: all, or --slug ones, then rebuild pages")
     o.add_argument("--slug", action="append", default=[])
+    change_args(o)
     o.set_defaults(fn=cmd_og)
+    lg = sp.add_parser("log", help="Add a line to the Changes page for a hand edit, then rebuild")
+    lg.add_argument("--text", required=True, help="Plain-English one-line summary of what visitors will see")
+    lg.add_argument("--kind", choices=list(CHANGE_KINDS), default="fix")
+    lg.add_argument("--slug", help="Bank page the change is on, if one")
+    lg.add_argument("--date", help="YYYY-MM-DD, default today (U.S. Eastern)")
+    lg.set_defaults(fn=cmd_log)
+    cc = sp.add_parser("check-changes", help="Before pushing: fail if public files changed but changes.json did not")
+    cc.add_argument("--base", default="origin/main")
+    cc.set_defaults(fn=cmd_check_changes)
     a = ap.parse_args()
     a.fn(a)

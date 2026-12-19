@@ -25,14 +25,18 @@ a{color:inherit}
 </head>
 <body>
 <h1>Phone width check (380px, light and dark)</h1>
-<p class="muted">Loads a published bank page in two 380px-wide frames, one per theme, and checks for sideways scroll, anything past the right edge, and chart text outside its SVG. Open with <code>check.html?slug=&lt;slug&gt;</code>.</p>
+<p class="muted">Loads a published bank page in two 380px-wide frames, one per theme, and checks for sideways scroll, anything past the right edge, and chart text outside its SVG. Open with <code>check.html?slug=&lt;slug&gt;</code>, or <code>check.html?page=changes</code> for the Changes page.</p>
 <div id="pick"></div>
 <p id="overall" data-status="pending">Checking…</p>
 <div class="frames" id="frames"></div>
 <script>
 (function(){
 const W = 380;
-const slug = new URLSearchParams(location.search).get("slug");
+const params = new URLSearchParams(location.search);
+// ?slug=<bank slug> checks a bank page; ?page=changes checks a top-level page such as changes.html.
+const page = params.get("page");
+const slug = params.get("slug") || page;
+const target = page ? `${page}.html` : `${slug}/index.html`;
 const overall = document.getElementById("overall");
 const pick = document.getElementById("pick");
 
@@ -175,7 +179,7 @@ function run(i) {
       run(i + 1);
     }, 1200);
   });
-  f.src = `${slug}/index.html?check=${Date.now()}`;
+  f.src = `${target}?check=${Date.now()}`;
 }
 run(0);
 })();

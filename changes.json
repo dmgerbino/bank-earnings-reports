@@ -1,0 +1,151 @@
+[
+  {
+    "date": "2026-11-13",
+    "kind": "site",
+    "text": "Launched the site, with a home page that lists every bank's report, newest release first."
+  },
+  {
+    "date": "2026-11-13",
+    "kind": "report",
+    "text": "Added the PNC Financial Services Group (PNC) Q3 2026 report.",
+    "slug": "pnc-q3-2026"
+  },
+  {
+    "date": "2026-11-13",
+    "kind": "report",
+    "text": "Added the Patriot National Bancorp (PNBK) Q3 2026 report.",
+    "slug": "pnbk-q3-2026"
+  },
+  {
+    "date": "2026-11-13",
+    "kind": "report",
+    "text": "Added the OptimumBank Holdings (OPHC) Q3 2026 report.",
+    "slug": "ophc-q3-2026"
+  },
+  {
+    "date": "2026-11-13",
+    "kind": "update",
+    "text": "Added the infographic and both videos to the OptimumBank Holdings (OPHC) page, and its picture to the home page.",
+    "slug": "ophc-q3-2026"
+  },
+  {
+    "date": "2026-11-13",
+    "kind": "report",
+    "text": "Added the Waterstone Financial (WSBF) Q3 2026 report.",
+    "slug": "wsbf-q3-2026"
+  },
+  {
+    "date": "2026-11-13",
+    "kind": "report",
+    "text": "Added the Broadway Financial (BYFC) Q3 2026 report.",
+    "slug": "byfc-q3-2026"
+  },
+  {
+    "date": "2026-11-13",
+    "kind": "site",
+    "text": "Gave every bank page the same Method and sources section: one paragraph on method, a list of named source links, then \"Not investment advice.\" on its own line."
+  },
+  {
+    "date": "2026-11-13",
+    "kind": "fix",
+    "text": "Restored a KeyCorp source that dropped off the PNC page's source list in the new layout.",
+    "slug": "pnc-q3-2026"
+  },
+  {
+    "date": "2026-11-14",
+    "kind": "site",
+    "text": "Added share cards, the preview picture shown when a page is shared on X and other sites, to every page. Bank cards show the stock price over the 90 days to release day and net income."
+  },
+  {
+    "date": "2026-11-14",
+    "kind": "fix",
+    "text": "Moved everything on the share cards above a clear band at the bottom, so the site name X lays over that band no longer covers any text."
+  },
+  {
+    "date": "2026-11-17",
+    "kind": "report",
+    "text": "Added the Calvin B. Taylor Bankshares (TYCB) Q3 2026 report.",
+    "slug": "tycb-q3-2026"
+  },
+  {
+    "date": "2026-11-18",
+    "kind": "report",
+    "text": "Added the Lake Ridge Bancorp (LRBI) Q3 2026 report.",
+    "slug": "lrbi-q3-2026"
+  },
+  {
+    "date": "2026-11-18",
+    "kind": "report",
+    "text": "Added the Embassy Bancorp (EMYB) Q3 2026 report.",
+    "slug": "emyb-q3-2026"
+  },
+  {
+    "date": "2026-11-20",
+    "kind": "report",
+    "text": "Added the Merchants & Marine Bancorp (MNMB) Q3 2026 report.",
+    "slug": "mnmb-q3-2026"
+  },
+  {
+    "date": "2026-11-24",
+    "kind": "site",
+    "text": "Added a check page that loads each report at phone width (380 pixels) in light and dark mode and flags anything that runs off the screen."
+  },
+  {
+    "date": "2026-11-24",
+    "kind": "site",
+    "text": "Updated the price data notes: new stock price series come from Google Finance."
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "report",
+    "text": "Added the SVB&T Corporation (SVBT) Q3 2026 report.",
+    "slug": "svbt-q3-2026"
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "report",
+    "text": "Added the Bancorp 34 (BCTF) Q3 2026 report.",
+    "slug": "bctf-q3-2026"
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "report",
+    "text": "Added the United Bancorp (UBCP) Q3 2026 report.",
+    "slug": "ubcp-q3-2026"
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "report",
+    "text": "Added the Bank of San Francisco (BSFO) Q3 2026 report.",
+    "slug": "bsfo-q3-2026"
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "report",
+    "text": "Added the Oak View Bankshares (OAKV) Q3 2026 report.",
+    "slug": "oakv-q3-2026"
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "fix",
+    "text": "Split the buyout estimate on the Bancorp 34 (BCTF) page across two lines so it fits on a phone screen.",
+    "slug": "bctf-q3-2026"
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "fix",
+    "text": "Corrected a rounding difference in the SVB&T (SVBT) profit bridge text, from $0.59M to $0.58M for higher taxes, so it matches the chart.",
+    "slug": "svbt-q3-2026"
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "fix",
+    "text": "Corrected a rounding difference in the Bank of San Francisco (BSFO) profit bridge text, from $1.58M to $1.57M for net interest income, so it matches the chart.",
+    "slug": "bsfo-q3-2026"
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "site",
+    "text": "Added this Changes page, linked from the bottom of every page, so anyone can see every public change to the site."
+  }
+]
