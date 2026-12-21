@@ -147,5 +147,11 @@
     "date": "2026-12-19",
     "kind": "site",
     "text": "Added this Changes page, linked from the bottom of every page, so anyone can see every public change to the site."
+  },
+  {
+    "date": "2026-12-21",
+    "kind": "report",
+    "text": "Added the NASB Financial (NASB) Fiscal Q4 2026 report.",
+    "slug": "nasb-q4-fy2026"
   }
 ]

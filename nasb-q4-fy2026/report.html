@@ -1,0 +1,689 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>NASB Financial, Inc. Fiscal Q4 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>
+/* Layout: single reading column, data panels on a quiet ruled ground; one blue accent for the reporting bank */
+:root{--bg:#F7F8FA;--surface:#FFFFFF;--fg:#14181F;--muted:#5A6270;--rule:#DDE1E7;--accent:#2F6FB0;--peer:#9AA1AC;--good:#1E8A57;--bad:#C2412D;--warn:#A86B00;
+--serif:"Source Serif 4",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--surface:#0D0D0D;--fg:#F0EDEA;--muted:#A19D97;--rule:#262626;--accent:#5B9BD5;--peer:#6E6B67;--good:#3DD68C;--bad:#FF6B52;--warn:#F5A623;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--surface:#0D0D0D;--fg:#F0EDEA;--muted:#A19D97;--rule:#262626;--accent:#5B9BD5;--peer:#6E6B67;--good:#3DD68C;--bad:#FF6B52;--warn:#F5A623;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:1rem/1.6 var(--serif)}
+.wrap{max-width:46rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2rem 4rem}
+.eyebrow{font:600 .875rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+h1{font:700 1.953rem/1.2 var(--serif);text-wrap:balance;margin:.5rem 0 1rem}
+h2{font:600 1.25rem/1.3 var(--sans);margin:2.75rem 0 .5rem;padding-top:1rem;border-top:1px solid var(--rule);text-wrap:balance}
+h3{font:600 1rem var(--sans);margin:1.25rem 0 .25rem}
+p,li{max-width:65ch}
+.lede{font-size:1.125rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.75rem;margin-top:1.5rem}
+.kpi{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:.875rem 1rem;font-family:var(--sans);font-variant-numeric:tabular-nums;min-width:0}
+.kpi .l{font-size:.875rem;color:var(--muted)}.kpi .v{font-size:1.75rem;font-weight:700;line-height:1.2}
+.kpi .c{font-size:.875rem;font-weight:600}.up{color:var(--good)}.dn{color:var(--bad)}.wn{color:var(--warn)}
+.chart{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:.75rem;margin:.75rem 0;min-width:0}
+.chart .t{font:600 .9375rem/1.35 var(--sans);margin:0 0 .25rem}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--sans);fill:var(--fg)}
+.chart .mut{fill:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.tbl{overflow-x:auto;margin:.75rem 0}
+table{border-collapse:collapse;font:0.875rem var(--sans);font-variant-numeric:tabular-nums;width:100%;min-width:34rem}
+th,td{padding:.45rem .5rem;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+tr.me td{font-weight:600;color:var(--accent)}
+.small{font:0.875rem/1.5 var(--sans);color:var(--muted)}
+a{color:var(--accent)}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--fg);border:1px solid var(--rule);border-radius:6px;padding:.3rem .5rem;font:.875rem var(--sans);font-variant-numeric:tabular-nums}
+button#theme{font:600 .875rem var(--sans);background:none;border:1px solid var(--rule);color:var(--fg);border-radius:6px;padding:.2rem .6rem;cursor:pointer}
+button#theme:focus-visible{outline:2px solid var(--accent)}
+</style>
+<div class="wrap">
+<div class="eyebrow"><span>NASB Financial · OTCQX: NASB · Fiscal Q4 2026</span><button id="theme" type="button">Theme</button></div>
+<h1 id="thesis"></h1>
+<p class="lede" id="lede"></p>
+<p class="small">Quarter ended Sep 30, 2026, the fourth quarter of NASB's fiscal year, which ends Sep 30. Released Dec 17, 2026, 3:24 p.m. ET, about 11 weeks after quarter end, on PR Newswire. All figures GAAP from the release's financial highlights table; the release gives earnings per share without saying basic or diluted. NASB Financial is the holding company for North American Savings Bank, F.S.B., which has served the Kansas City area since 1927.</p>
+<div class="kpis" id="kpis"></div>
+
+<h2>Against expectations</h2>
+<p>No consensus estimate was found. NASB trades on OTCQX and no analyst estimate turned up in search; Barchart's estimates page came back empty. The company gives no guidance, so the actual-versus-estimate chart is skipped. Against its own past, EPS of $1.50 is up from $1.12 a year ago and $1.48 in the June quarter.</p>
+
+<h2>What moved</h2>
+<p>Net interest income rose 9.0% to $23.06M, and fee income rose 40.5% to $2.90M. Operating expense fell 8.2% to $11.51M, so the efficiency ratio (expense divided by net interest income plus fee income, computed) improved to 44.3% from 54.0%. Weighted shares fell 1.4%, so EPS rose a little faster than profit. For the fiscal year, net income was $39.0M, up 35.7%, and operating expense fell 7.6%.</p>
+<div class="grid" id="c-trends"></div>
+<p class="small">FQ = NASB fiscal quarter. FQ4 2025 is the quarter ended Sep 30, 2025; FQ4 2026 the quarter ended Sep 30, 2026.</p>
+
+<h2>Against peers</h2>
+<p>Against three banks whose quarters also ended Sep 30, 2026, NASB grew profit and revenue fastest and has the best efficiency ratio. Its 1.33% return on assets is second, behind Southern Missouri's 1.44%. NASB does not disclose a net interest margin, so it is left out of the margin comparison.</p>
+<div class="grid" id="c-peers"></div>
+<div class="tbl"><table id="t-peers"></table></div>
+<p class="small">Peers' margins are their own reported figures; NASB's is not disclosed. Efficiency for every bank is noninterest expense divided by net interest income plus noninterest income, computed here; n/m = not meaningful (a loss in one of the two quarters), n/d = not disclosed. All four quarters ended Sep 30, 2026: Capitol Federal's fiscal Q4 2026, Southern Missouri's fiscal Q1 2027, Waterstone's calendar Q3 2026 and NASB's fiscal Q4 2026. Assets are period-end.</p>
+<ul class="small" id="why"></ul>
+
+<h2>Guidance</h2>
+<p>NASB gives no numeric guidance and there is no consensus, so the guidance chart is skipped. The release has no management commentary.</p>
+
+<h2>Profitability</h2>
+<p>Net income rose $2.65M from a year ago. Net interest income added $1.90M, fee income $0.84M and lower operating expense $1.03M. A $250K provision, against none a year ago, and $0.86M more in taxes took some back.</p>
+<div class="chart"><p class="t">Interest income, fees and lower costs all added to profit</p><div id="c-bridge"></div></div>
+<div class="chart"><p class="t">Equity is 13.9% of assets, a little lower than a year ago</p><div id="c-capital"></div></div>
+<p class="small">The release gives no regulatory capital ratios, so this bar is holding company equity divided by total assets, computed. The tick marks the year-ago level, not a regulatory minimum. Book value per share is $63.02, up 5.4%.</p>
+<h3>GAAP and adjusted</h3>
+<p>The company reports GAAP only and names no one-time items, so there is nothing to reconcile.</p>
+
+<h2>Risks and open questions</h2>
+<ul id="risks"></ul>
+
+<h2>What to watch next quarter</h2>
+<ul><li><strong>Fee income</strong> ($2.90M): whether it holds near this level.</li><li><strong>Operating expense</strong> ($11.51M) after a 7.6% drop for the year.</li><li><strong>Funding</strong>: deposits ($1.90B) against assets ($3.23B).</li><li><strong>Provision</strong> ($250K) and any credit data the company adds.</li><li>Peers Capitol Federal, Southern Missouri and Waterstone report the December quarter in late January 2027.</li></ul>
+
+<h2>What the data doesn't show</h2>
+<ul><li>Consensus not found: no analyst estimate for NASB turned up.</li><li>The release gives no net interest margin, credit quality, regulatory capital ratios or fee income breakdown; the efficiency ratio and equity to assets are computed here.</li><li>Earnings per share are shown as the release gives them, without a basic or diluted label.</li><li>Around the release NASB also announced a special dividend; this report did not read that announcement.</li><li>The share card's closes come from one source (Google Finance); YCharts could not be read from here to check them, so treat them as provisional.</li><li>Peer figures are each bank's own definitions, some read from copies of their releases.</li></ul>
+
+<!-- pub:method -->
+<style>
+.ms p{font-family:var(--sans,"IBM Plex Sans",system-ui,-apple-system,sans-serif);font-size:.875rem;line-height:1.6;color:var(--fg,inherit);margin:.5rem 0;max-width:65ch}
+.ms ul{font-family:var(--sans,"IBM Plex Sans",system-ui,-apple-system,sans-serif);font-size:.875rem;line-height:1.6;list-style:disc;padding-left:1.1rem;margin:.5rem 0}
+.ms li{margin:.35rem 0;max-width:65ch}
+.ms a{color:var(--accent,var(--brand,#2A6DB0))}
+.ms p.ms-note{color:var(--muted,#5A626C)}
+</style>
+<section class="ms" aria-labelledby="h-method">
+<h2 id="h-method">Method and sources</h2>
+<p>All figures are GAAP, in U.S. dollars, from the financial highlights table in NASB Financial's Dec 17, 2026 release for the quarter ended Sep 30, 2026, the fourth quarter of its fiscal year ending Sep 30. The release gives earnings per share without saying basic or diluted. Earlier quarters come from the three-month columns of the Feb 4 and May 6, 2026 releases; the four fiscal 2026 quarters sum to the $39.0M year the latest release reports. Growth rates, the efficiency ratio (noninterest expense divided by net interest income plus noninterest income), equity to assets and the profit bridge are computed here from the dollar amounts. The release gives no net interest margin, credit quality or regulatory capital figures. No consensus estimate was found: NASB trades on OTCQX and no analyst estimate turned up in search. Peers are three banks whose quarters also ended Sep 30, 2026 (Capitol Federal's fiscal Q4 2026, Southern Missouri's fiscal Q1 2027 and Waterstone's Q3 2026), each on its own reported definitions, some read from copies of their releases. Data was read on Dec 21, 2026.</p>
+<ul>
+<li><a href="https://www.prnewswire.com/news-releases/nasb-financial-inc-announces-financial-results-302971215.html" target="_blank" rel="noopener">NASB Financial fiscal Q4 2026 results (PR Newswire, Dec 17, 2026)</a></li>
+<li><a href="https://www.finanznachrichten.de/nachrichten-2026-05/68422435-nasb-financial-inc-announces-financial-results-008.htm" target="_blank" rel="noopener">NASB Financial results for the quarter ended Mar 31, 2026 (PR Newswire, May 6, 2026; finanznachrichten copy)</a></li>
+<li><a href="https://www.finanznachrichten.de/nachrichten-2026-02/67620175-nasb-financial-inc-announces-financial-results-008.htm" target="_blank" rel="noopener">NASB Financial results for the quarter ended Dec 31, 2025 (PR Newswire, Feb 4, 2026; finanznachrichten copy)</a></li>
+<li><a href="https://finviz.com/news/410031/capitol-federal-financial-inc-reports-fourth-quarter-and-fiscal-year-2026-results" target="_blank" rel="noopener">Capitol Federal Financial fiscal Q4 2026 results (Oct 28, 2026; finviz copy)</a></li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/1490906/000149090625000027/earningsrelease0925.htm" target="_blank" rel="noopener">Capitol Federal Financial fiscal Q4 2025 results (8-K Ex 99, Oct 2025)</a></li>
+<li><a href="https://finviz.com/news/405984/southern-missouri-bancorp-reports-preliminary-results-for-first-quarter-of-fiscal-2027-declares-quarterly-dividend-of-027-per-common-share-conference-call-scheduled-for-thursday-october-22-at-9-30-am-central-time" target="_blank" rel="noopener">Southern Missouri Bancorp fiscal Q1 2027 results (Oct 21, 2026; finviz copy)</a></li>
+<li><a href="https://www.globenewswire.com/news-release/2026/11/13/3402950/0/en/waterstone-financial-inc-announces-results-of-operations-for-the-quarter-and-nine-months-ended-september-30-2026.html" target="_blank" rel="noopener">Waterstone Financial Q3 2026 results (GlobeNewswire, Nov 13, 2026)</a></li>
+<li><a href="https://www.google.com/finance/quote/NASB:OTCMKTS" target="_blank" rel="noopener">NASB daily closes, Sep 17 to Dec 16, 2026 (Google Finance six-month chart, read Dec 21, 2026)</a></li>
+</ul>
+<p class="ms-note">Not investment advice.</p>
+</section>
+<!-- /pub:method -->
+</div>
+<div id="tip" hidden></div>
+<script>
+const D={
+"company": "NASB Financial, Inc.",
+"ticker": "NASB",
+"exchange": "OTCQX",
+"type": "bank (unitary thrift holding company for North American Savings Bank, F.S.B., Kansas City area)",
+"fiscal_period": "Fiscal Q4 2026",
+"calendar_dates": "2026-07-01 to 2026-09-30",
+"release_date": "2026-12-17 15:24 ET",
+"source_url": "https://www.prnewswire.com/news-releases/nasb-financial-inc-announces-financial-results-302971215.html",
+"source_note": "PR Newswire release, read Dec 21, 2026; earlier quarters from the company's Feb 4 and May 6, 2026 releases",
+"units": "USD; all GAAP (the company reports no adjusted EPS)",
+"quarters": [
+"FQ4 2025",
+"FQ1 2026",
+"FQ2 2026",
+"FQ3 2026",
+"FQ4 2026"
+],
+"series": {
+"net_income": [
+8059000,
+8298000,
+9411000,
+10563000,
+10706000
+],
+"nii": [
+21162000,
+20960000,
+21746000,
+22535000,
+23062000
+],
+"nonie": [
+12539000,
+11844000,
+11709000,
+10830000,
+11514000
+],
+"nonii": [
+2065000,
+1889000,
+2545000,
+2554000,
+2901000
+]
+},
+"facts": {
+"Fiscal Q4 2026 (3 months to Sep 30, 2026)": {
+"net_income": 10706,
+"eps": 1.5,
+"nii": 23062,
+"provision": 250,
+"nonii": 2901,
+"nonie": 11514,
+"income_tax": 3493,
+"roaa_pct": 1.33,
+"roae_pct": 9.59,
+"dividends_ps": 0.35,
+"wtd_shares": 7115211
+},
+"Fiscal Q3 2026 (3 months to Jun 30, 2026)": {
+"net_income": 10563,
+"eps": 1.48,
+"nii": 22535,
+"provision": 250,
+"nonii": 2554,
+"nonie": 10830,
+"income_tax": 3446,
+"roaa_pct": 1.33,
+"roae_pct": 9.54
+},
+"Fiscal Q2 2026 (3 months to Mar 31, 2026)": {
+"net_income": 9411,
+"eps": 1.3,
+"nii": 21746,
+"provision": 100,
+"nonii": 2545,
+"nonie": 11709,
+"income_tax": 3071
+},
+"Fiscal Q1 2026 (3 months to Dec 31, 2025)": {
+"net_income": 8298,
+"eps": 1.15,
+"nii": 20960,
+"provision": 0,
+"nonii": 1889,
+"nonie": 11844,
+"income_tax": 2707
+},
+"Fiscal Q4 2025 (3 months to Sep 30, 2025)": {
+"net_income": 8059,
+"eps": 1.12,
+"nii": 21162,
+"provision": 0,
+"nonii": 2065,
+"nonie": 12539,
+"income_tax": 2629,
+"roaa_pct": 1.1,
+"roae_pct": 7.54,
+"dividends_ps": 0.6,
+"wtd_shares": 7212753
+},
+"Fiscal 2026 (12 months to Sep 30, 2026)": {
+"net_income": 38978,
+"eps": 5.43,
+"nii": 88303,
+"provision": 600,
+"nonii": 9889,
+"nonie": 45897,
+"income_tax": 12717,
+"roaa_pct": 1.27,
+"roae_pct": 8.87,
+"dividends_ps": 1.4
+},
+"Fiscal 2025 (12 months to Sep 30, 2025)": {
+"net_income": 28723,
+"eps": 3.97,
+"nii": 80243,
+"provision": 571,
+"nonii": 8107,
+"nonie": 49685,
+"income_tax": 9371,
+"roaa_pct": 0.99,
+"roae_pct": 6.81,
+"dividends_ps": 1.35
+},
+"Sep 30, 2026": {
+"total_assets": 3226797,
+"loans_hfi_and_mbs_net": 2275218,
+"deposits_customer_and_brokered": 1901004,
+"equity": 447703,
+"book_value_per_share": 63.02
+},
+"Sep 30, 2025": {
+"total_assets": 2932977,
+"loans_hfi_and_mbs_net": 2181844,
+"deposits_customer_and_brokered": 1823300,
+"equity": 430942,
+"book_value_per_share": 59.78
+},
+"units": "$000 unless a ratio or per-share figure; quarters derived from the releases' three-month columns (checked: the four fiscal 2026 quarters sum to the $38,978K year)"
+},
+"consensus": {
+"eps": null,
+"revenue": null,
+"note": "consensus not found: NASB trades on OTCQX; no analyst estimate turned up in search, and Barchart's estimates page came back empty (Dec 21, 2026)."
+},
+"computed": {
+"net_income": {
+"q": 10706000,
+"year_ago": 8059000,
+"yoy_pct": 32.8
+},
+"eps": {
+"q": 1.5,
+"year_ago": 1.12,
+"yoy_pct": 33.9,
+"basis": "as reported (release does not say basic or diluted)"
+},
+"nii": {
+"q": 23062000,
+"year_ago": 21162000,
+"yoy_pct": 9.0
+},
+"nonii": {
+"q": 2901000,
+"year_ago": 2065000,
+"yoy_pct": 40.5
+},
+"nonie": {
+"q": 11514000,
+"year_ago": 12539000,
+"yoy_pct": -8.2
+},
+"provision": {
+"q": 250000,
+"year_ago": 0
+},
+"revenue": {
+"q": 25963000,
+"year_ago": 23227000,
+"yoy_pct": 11.8,
+"definition": "net interest income + noninterest income"
+},
+"eff_pct": 44.3,
+"eff_pct_year_ago": 54.0,
+"eff_pts_yoy": -9.7,
+"ppnr": 14449000,
+"ppnr_year_ago": 10688000,
+"ppnr_yoy_pct": 35.2,
+"pretax": 14199000,
+"tax_and_other": 3493000,
+"tax_and_other_year_ago": 2629000,
+"nim_pct": null,
+"roaa_pct": 1.33,
+"net_income_bridge": [
+[
+"Fiscal Q4 2025 net income",
+8059000,
+"total"
+],
+[
+"Net interest income",
+1900000,
+"d"
+],
+[
+"Provision",
+-250000,
+"d"
+],
+[
+"Noninterest income",
+836000,
+"d"
+],
+[
+"Operating expense",
+1025000,
+"d"
+],
+[
+"Taxes",
+-864000,
+"d"
+],
+[
+"Fiscal Q4 2026 net income",
+10706000,
+"total"
+]
+],
+"roaa_year_ago": 1.1,
+"roae": [
+7.54,
+9.59
+],
+"fy": {
+"ni": [
+28723,
+38978
+],
+"ni_yoy_pct": 35.7,
+"eps": [
+3.97,
+5.43
+],
+"nii": [
+80243,
+88303
+],
+"nii_yoy_pct": 10.0,
+"nonii": [
+8107,
+9889
+],
+"nonie": [
+49685,
+45897
+],
+"nonie_yoy_pct": -7.6,
+"roaa": [
+0.99,
+1.27
+],
+"roae": [
+6.81,
+8.87
+],
+"dividends_ps": [
+1.35,
+1.4
+]
+},
+"assets_yoy_pct": 10.0,
+"assets_change_k": 293820,
+"deposits_yoy_pct": 4.3,
+"deposits_change_k": 77704,
+"equity_change_k": 16761,
+"equity_to_assets_pct": [
+14.69,
+13.87
+],
+"bvps_yoy_pct": 5.4,
+"wtd_shares_yoy_pct": -1.4,
+"peer_position": {
+"ni_yoy": {
+"co": 32.8,
+"peer_median": 18.9,
+"better_is": "higher",
+"rank": "1 of 4",
+"rank_n": [
+1,
+4
+],
+"gap": 13.9,
+"n": 4,
+"phrase": "best of 4"
+},
+"rev_yoy": {
+"co": 11.8,
+"peer_median": 8.4,
+"better_is": "higher",
+"rank": "1 of 4",
+"rank_n": [
+1,
+4
+],
+"gap": 3.4,
+"n": 4,
+"phrase": "best of 4"
+},
+"eff": {
+"co": 44.3,
+"peer_median": 53.8,
+"better_is": "lower",
+"rank": "1 of 4",
+"rank_n": [
+1,
+4
+],
+"gap": -9.5,
+"n": 4,
+"phrase": "best of 4"
+},
+"roa": {
+"co": 1.33,
+"peer_median": 1.09,
+"better_is": "higher",
+"rank": "2 of 4",
+"rank_n": [
+2,
+4
+],
+"gap": 0.24,
+"n": 4,
+"phrase": "second of 4"
+}
+}
+},
+"peers": [
+{
+"name": "Capitol Federal Financial",
+"hq": "Topeka, KS",
+"released": "2026-10-28",
+"url": "https://finviz.com/news/410031/capitol-federal-financial-inc-reports-fourth-quarter-and-fiscal-year-2026-results",
+"url2": "https://www.sec.gov/Archives/edgar/data/1490906/000149090625000027/earningsrelease0925.htm",
+"ni": [
+18813,
+22376
+],
+"eps": [
+0.14,
+0.18
+],
+"nii": [
+48783,
+54829
+],
+"nonii": [
+5791,
+6034
+],
+"nonie": [
+31018,
+32736
+],
+"nim": 2.39,
+"roa": 0.92,
+"assets_b": 9.675,
+"period": "Fiscal Q4 2026 (Jul 1-Sep 30, 2026)",
+"src": "Oct 28, 2026 release (finviz copy); year-ago quarter from its Oct 2025 release (SEC 8-K)",
+"note": "diluted EPS",
+"ticker": "CFFN",
+"why": "Kansas thrift holding company (Topeka) with the same Sep 30 fiscal year, about $9.7B in assets",
+"ni_yoy": 18.9,
+"eps_yoy": 28.6,
+"nii_yoy": 12.4,
+"rev_yoy": 11.5,
+"eff": 53.8,
+"nonie_yoy": 5.5,
+"ni_000": [
+18813,
+22376
+],
+"eps_list": [
+0.14,
+0.18
+]
+},
+{
+"name": "Southern Missouri Bancorp",
+"hq": "Poplar Bluff, MO",
+"released": "2026-10-21",
+"url": "https://finviz.com/news/405984/southern-missouri-bancorp-reports-preliminary-results-for-first-quarter-of-fiscal-2027-declares-quarterly-dividend-of-027-per-common-share-conference-call-scheduled-for-thursday-october-22-at-9-30-am-central-time",
+"ni": [
+15650,
+19097
+],
+"eps": [
+1.38,
+1.73
+],
+"nii": [
+42418,
+45941
+],
+"nonii": [
+6573,
+7146
+],
+"nonie": [
+25051,
+26568
+],
+"nim": 3.7,
+"roa": 1.44,
+"assets_b": 5.309,
+"period": "Fiscal Q1 2027 (Jul 1-Sep 30, 2026)",
+"src": "Oct 21, 2026 release (finviz copy of the GlobeNewswire text)",
+"note": "diluted EPS; net income before preferred dividends",
+"ticker": "SMBC",
+"why": "Missouri bank holding company (Poplar Bluff), about $5.3B in assets; its fiscal Q1 is the same Jul-Sep quarter",
+"ni_yoy": 22.0,
+"eps_yoy": 25.4,
+"nii_yoy": 8.3,
+"rev_yoy": 8.4,
+"eff": 50.0,
+"nonie_yoy": 6.1,
+"ni_000": [
+15650,
+19097
+],
+"eps_list": [
+1.38,
+1.73
+]
+},
+{
+"name": "Waterstone Financial",
+"hq": "Wauwatosa, WI",
+"released": "2026-11-13",
+"url": "https://www.globenewswire.com/news-release/2026/11/13/3402950/0/en/waterstone-financial-inc-announces-results-of-operations-for-the-quarter-and-nine-months-ended-september-30-2026.html",
+"ni": [
+7926,
+6174
+],
+"eps": [
+0.45,
+0.36
+],
+"nii": [
+14739,
+16416
+],
+"nonii": [
+22302,
+19290
+],
+"nonie": [
+27466,
+27662
+],
+"nim": 3.06,
+"roa": 1.09,
+"assets_b": 2.253,
+"period": "Q3 2026 (Jul 1-Sep 30, 2026)",
+"src": "Nov 13, 2026 release (GlobeNewswire), as published on this site",
+"note": "diluted EPS; mortgage banking unit lost money in the quarter",
+"ticker": "WSBF",
+"why": "Savings bank holding company with a mortgage banking unit (Wauwatosa, Wisconsin), closest in size at about $2.3B",
+"ni_yoy": -22.1,
+"eps_yoy": -20.0,
+"nii_yoy": 11.4,
+"rev_yoy": -3.6,
+"eff": 77.5,
+"nonie_yoy": 0.7,
+"ni_000": [
+7926,
+6174
+],
+"eps_list": [
+0.45,
+0.36
+]
+}
+],
+"thesis": "Profit rose 33% as expenses fell and interest income grew",
+"lede": "NASB Financial earned $10.7M in its fiscal fourth quarter, up 32.8% from a year ago, or $1.50 a share. Net interest income rose 9.0%, fee income 40.5%, and operating expense fell 8.2%, so the efficiency ratio improved to 44.3%, best of four banks compared. The release is a single table, so the margin, credit quality and how a 10% rise in assets was funded are not disclosed.",
+"takeaways": [
+"Net income $10.7M, +32.8% YoY; EPS $1.50 vs $1.12. No analyst estimate was found.",
+"Fiscal 2026 net income $39.0M, +35.7%; EPS $5.43 vs $3.97.",
+"Operating expense \u22128.2% YoY to $11.5M; efficiency ratio 44.3% (computed), best of four (peer median 53.8%).",
+"Profit and revenue growth both rank first of four; return on assets 1.33% ranks second, behind Southern Missouri's 1.44%.",
+"Assets +10.0% to $3.23B while deposits rose 4.3%; the release does not say how the rest was funded."
+],
+"script_seed": [
+{
+"state": "tier-0",
+"text": "NASB Financial's fiscal fourth quarter: profit rose thirty-three percent as expenses fell and interest income grew."
+},
+{
+"state": "tier-1",
+"text": "Net income was ten point seven million dollars, up thirty-three percent."
+},
+{
+"state": "tier-2",
+"text": "For the full fiscal year, profit was thirty-nine million dollars, up thirty-six percent."
+},
+{
+"state": "tier-3",
+"text": "The efficiency ratio improved to forty-four percent, best of four banks compared."
+},
+{
+"state": "tier-4",
+"text": "Return on assets rose to one point three three percent."
+}
+],
+"as_of": "2026-12-21"
+};
+const CFG={"kpis": [["Net income", "$10.7M", "+32.8% YoY \u00b7 no estimate exists", "up"], ["EPS", "$1.50", "vs $1.12 a year ago", "up"], ["Net interest income", "$23.06M", "+9.0% YoY", "up"], ["Noninterest income", "$2.90M", "+40.5% YoY", "up"], ["Operating expense", "$11.51M", "\u22128.2% YoY", "up"], ["Efficiency ratio (computed)", "44.3%", "\u22129.7 pts YoY (better)", "up"], ["Return on assets", "1.33%", "vs 1.10% a year ago", "up"], ["Fiscal 2026 net income", "$39.0M", "+35.7% vs fiscal 2025", "up"]], "trends": [["Net income rose in each of the last four quarters", "net_income", "$"], ["Net interest income has grown three quarters running", "nii", "$"], ["Operating expense is below a year ago", "nonie", "$"]], "peerMeta": {"ni_yoy": ["Net income growth YoY, %", "best of 4"], "rev_yoy": ["Revenue growth YoY, %", "best of 4"], "eff": ["Efficiency ratio, % computed (lower is better)", "best of 4"], "roa": ["Return on average assets, %", "second of 4"]}, "capital": [["Equity to total assets, Sep 30, 2026 (computed)", 13.87, 14.69, 20.0, "Sep 30, 2025: 14.69%"]], "table": {"head": ["Bank", "Assets", "NI YoY", "EPS YoY", "Revenue YoY", "Efficiency", "NIM", "Released"], "rows": [["NASB", "$3.23B", "+32.8%", "+33.9%", "+11.8%", "44.3%", "n/d", "Dec 17"], ["CFFN", "$9.68B", "+18.9%", "+28.6%", "+11.5%", "53.8%", "2.39%", "Oct 28"], ["SMBC", "$5.31B", "+22.0%", "+25.4%", "+8.4%", "50.0%", "3.70%", "Oct 21"], ["WSBF", "$2.25B", "-22.1%", "-20.0%", "-3.6%", "77.5%", "3.06%", "Nov 13"]]}, "risks": ["<strong>Thin disclosure.</strong> The release is one table. It gives no net interest margin, no credit quality figures, no regulatory capital ratios and no breakdown of loans, deposits or fee income.", "<strong>Funding the growth.</strong> Total assets rose $293.8M (10.0%) from a year ago while deposits rose $77.7M (4.3%) and equity $16.8M (computed). The release does not say what funded the rest.", "<strong>Fee income swings.</strong> Noninterest income was $2.90M, up 40.5%, but it was $0.52M in the quarter ended Mar 31, 2025. The release does not say what drives it.", "<strong>Provision is back.</strong> NASB set aside $250K for credit losses, against none a year ago, with no charge-off or nonperforming loan data to judge it by.", "<strong>Modest return on equity.</strong> Return on equity is 9.59% because equity is large, 13.9% of assets (computed); return on assets is 1.33%."]};
+const S=D.series,M=D.computed,Q=D.quarters.map(q=>q.replace(" 20","'"));
+document.getElementById("thesis").textContent=D.thesis+".";
+document.getElementById("lede").textContent=D.lede;
+document.getElementById("kpis").innerHTML=CFG.kpis.map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="c ${k[3]}">${k[2]}</div></div>`).join("");
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const tip=document.getElementById("tip");
+function hov(el,txt){el.addEventListener("pointerenter",e=>{tip.textContent=txt;tip.hidden=false});el.addEventListener("pointermove",e=>{tip.style.left=Math.min(e.clientX+12,innerWidth-180)+"px";tip.style.top=(e.clientY+12)+"px"});el.addEventListener("pointerleave",()=>tip.hidden=true)}
+const NS="http://www.w3.org/2000/svg";
+function svg(host,w,h){host.innerHTML="";const s=document.createElementNS(NS,"svg");s.setAttribute("viewBox",`0 0 ${w} ${h}`);host.appendChild(s);return s}
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+function W(host){return Math.max(260,host.clientWidth)}
+
+function trends(){const g=document.getElementById("c-trends");g.innerHTML="";
+ CFG.trends.forEach(p=>{const c=document.createElement("div");c.className="chart";c.innerHTML=`<p class="t">${p[0]}</p><div></div>`;g.appendChild(c);
+  const h=c.lastChild,w=W(h),H=150,s=svg(h,w,H),raw=S[p[1]],n=raw.length,pts=raw.map((x,i)=>[i,x]).filter(q=>q[1]!=null),v=pts.map(q=>q[1]);
+  const mn=Math.min(...v),mx=Math.max(...v),pad=(mx-mn)*.25||1,lo=mn-pad,hi=mx+pad,X=i=>18+i*(w-56)/(n-1),Y=x=>H-28-(x-lo)/(hi-lo)*(H-56);
+  const f=x=>p[2]=="$"?"$"+(x/1e6).toFixed(2)+"M":x.toFixed(2)+"%";
+  el(s,"line",{x1:0,x2:w,y1:H-22,y2:H-22,stroke:css("--rule")});
+  el(s,"polyline",{points:pts.map(q=>X(q[0])+","+Y(q[1])).join(" "),fill:"none",stroke:css("--accent"),"stroke-width":2.5});
+  raw.forEach((x,i)=>el(s,"text",{x:X(i),y:H-6,"font-size":11,class:"mut","text-anchor":"middle"},Q[i]));
+  pts.forEach((q,j)=>{const i=q[0],x=q[1],last=j==pts.length-1;const r=el(s,"circle",{cx:X(i),cy:Y(x),r:last?5:3.5,fill:css("--accent")});hov(r,`${Q[i]}: ${f(x)}`);
+   if(j==0||last)el(s,"text",{x:X(i),y:Y(x)-10,"font-size":12,"font-weight":last?700:400,"text-anchor":j==0?"start":"end"},f(x));});});}
+function capital(){const h=document.getElementById("c-capital"),w=W(h),rows=CFG.capital,s=svg(h,w,20+rows.length*68);
+ rows.forEach((r,i)=>{const y=20+i*68,x0=0,x1=w-90,sc=v=>x0+v/r[3]*(x1-x0),f=v=>v.toFixed(2)+"%";
+  el(s,"text",{x:0,y:y,"font-size":13,class:"mut"},r[0]);
+  el(s,"rect",{x:x0,y:y+8,width:x1-x0,height:24,fill:css("--rule")});
+  const b=el(s,"rect",{x:x0,y:y+14,width:sc(r[1])-x0,height:12,fill:css("--accent")});hov(b,`${r[0]}: ${f(r[1])}`);
+  const t=el(s,"line",{x1:sc(r[2]),x2:sc(r[2]),y1:y+4,y2:y+36,stroke:css("--fg"),"stroke-width":2.5});hov(t,r[4]);
+  el(s,"text",{x:sc(r[1])+6,y:y+25,"font-size":13,"font-weight":600},f(r[1]));
+  el(s,"text",{x:sc(r[2]),y:y+52,"font-size":12,class:"mut","text-anchor":"middle"},r[4]);});}
+function peers(){const g=document.getElementById("c-peers");g.innerHTML="";const PP=M.peer_position;
+ const order=Object.keys(PP).sort((a,b)=>Math.abs(PP[b].gap/(PP[b].peer_median||1))-Math.abs(PP[a].gap/(PP[a].peer_median||1)));
+ order.forEach(k=>{const mm=CFG.peerMeta[k];const c=document.createElement("div");c.className="chart";c.innerHTML=`<p class="t">${mm[0]}: ${D.ticker} ${mm[1]}</p><div></div>`;g.appendChild(c);
+  const h=c.lastChild,w=W(h),H=84,s=svg(h,w,H);const pts=[[D.ticker,PP[k].co,1]].concat(D.peers.filter(p=>p[k]!=null).map(p=>[p.ticker,p[k],0]));
+  const vs=pts.map(p=>p[1]).concat(PP[k].peer_median),mn=Math.min(...vs),mx=Math.max(...vs),r=(mx-mn)||1,lo=mn-r*.1,hi=mx+r*.1,X=v=>24+(v-lo)/(hi-lo)*(w-48);
+  el(s,"line",{x1:8,x2:w-8,y1:46,y2:46,stroke:css("--rule")});
+  el(s,"line",{x1:X(PP[k].peer_median),x2:X(PP[k].peer_median),y1:30,y2:62,stroke:css("--muted"),"stroke-width":1});
+  el(s,"text",{x:X(PP[k].peer_median),y:78,"font-size":11,class:"mut","text-anchor":"middle"},"peer median "+PP[k].peer_median);
+  const sorted=pts.slice().sort((a,b)=>a[1]-b[1]);let last=-99,flip=0;
+  sorted.forEach(p=>{const x=X(p[1]);const d=el(s,"circle",{cx:x,cy:46,r:p[2]?7:5.5,fill:p[2]?css("--accent"):css("--peer")});hov(d,`${p[0]}: ${p[1]}`);
+   flip=(x-last<44)?1-flip:0;last=x;el(s,"text",{x:x,y:flip?20:32,"font-size":11.5,"font-weight":p[2]?700:400,"text-anchor":"middle",fill:p[2]?css("--accent"):css("--fg")},p[0]);});});
+ const t=document.getElementById("t-peers");t.innerHTML="<tr>"+CFG.table.head.map(x=>`<th>${x}</th>`).join("")+"</tr>"+CFG.table.rows.map(r=>`<tr class="${r[0]==D.ticker?"me":""}">${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("");
+ document.getElementById("why").innerHTML=D.peers.map(p=>`<li><strong>${p.ticker}</strong> (${p.name}, ${p.hq}): ${p.why}.${p.note?" Note: "+p.note+".":""}</li>`).join("");}
+function bridge(){const h=document.getElementById("c-bridge"),w=W(h),B=M.net_income_bridge,rowH=30,H=B.length*rowH+10,s=svg(h,w,H),lab=Math.min(170,w*.44),x0=lab+6,x1=w-64;let run=0,lo=0,hi=0;
+ B.forEach(b=>{if(b[2]=="total"){run=b[1]}else{run+=b[1]}lo=Math.min(lo,run);hi=Math.max(hi,run)});const X=v=>x0+(v-lo)/(hi*1.05-lo)*(x1-x0);run=0;
+ B.forEach((b,i)=>{const y=i*rowH+4;el(s,"text",{x:0,y:y+16,"font-size":12},b[0]);let a,z,col;
+  if(b[2]=="total"){a=0;z=b[1];run=b[1];col=css("--accent")}else{a=run;z=run+b[1];run=z;col=b[1]>0?css("--good"):css("--bad")}
+  const r=el(s,"rect",{x:X(Math.min(a,z)),y:y+4,width:Math.max(1,Math.abs(X(z)-X(a))),height:rowH-12,fill:col});hov(r,`${b[0]}: ${b[1]>0&&b[2]!="total"?"+":""}$${(b[1]/1e6).toFixed(2)}M`);
+  el(s,"text",{x:X(Math.max(a,z))+5,y:y+16,"font-size":12,"font-weight":600},(b[2]!="total"?(b[1]>0?"+":"−"):"")+"$"+(Math.abs(b[1])/1e6).toFixed(2)+"M");});}
+
+document.getElementById("risks").innerHTML=CFG.risks.map(x=>"<li>"+x+"</li>").join("");
+function draw(){trends();peers();bridge();capital()}
+draw();let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+document.getElementById("theme").addEventListener("click",()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.theme=cur=="dark"?"light":"dark";draw()});
+</script>
+</body></html>
