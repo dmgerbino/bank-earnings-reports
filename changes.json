@@ -153,5 +153,11 @@
     "kind": "report",
     "text": "Added the NASB Financial (NASB) Fiscal Q4 2026 report.",
     "slug": "nasb-q4-fy2026"
+  },
+  {
+    "date": "2026-12-21",
+    "kind": "update",
+    "text": "On the NASB Financial (NASB) Fiscal Q4 2026 page, the lower-expense figure in the profit paragraph and the full video now read $1.02M, matching the profit chart.",
+    "slug": "nasb-q4-fy2026"
   }
 ]
