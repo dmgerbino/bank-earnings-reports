@@ -54,10 +54,12 @@ Live site: https://dmgerbino.github.io/bank-earnings-reports/ (GitHub Pages, bra
    git add -A && git commit -m "Add OPHC Q3 2026" && git push origin main
    ```
 
-   `check-changes` stops if any file visitors can see differs from `origin/main` while `changes.json` does not. Don't push until it passes.
+   `check-changes` stops if any file visitors can see differs from `origin/main` while `changes.json` does not. It also checks every changed bank page's Profitability paragraph against its net income bridge chart: each dollar figure in the text must be the chart's figure rounded the way the chart rounds it (so $1,025,000 is $1.02M, as the chart shows it, not $1.03M). It stops on any near miss and names the line and the chart's figure. Don't push until it passes.
 
    Pages updates within a minute or two.
 4. Check the page at phone width. The browser here can't go narrower than 500px, so open `https://dmgerbino.github.io/bank-earnings-reports/check.html?slug=<slug>` at full width once Pages has updated. It loads the bank's page in two 380px frames, one light and one dark, and checks for sideways scroll, anything past the right edge and chart text outside its SVG. The line under the heading must read PASS; if it reads FAIL, fix the items listed under each frame, publish again and recheck. Then look at a full-page screenshot of both frames, because the check can't see text that is merely cramped or overlapping.
+
+   Run `python3 scripts/publish.py check-figures --slug <slug>` with it (it also runs inside `check-changes`). If it reads FAIL, change the figure in the bank's `report.html` to the chart's figure, log it with `publish.py log --kind fix --slug <slug> --text "..."`, and publish again. Leave out `--slug` to check every bank. PNC and PNBK use an older layout with no standard bridge chart and are skipped.
 
 ## Share cards
 

@@ -32,11 +32,14 @@ from the footer of every page. `add` and `method` log their own line; `og` and `
 --change "..." (or --no-change when visitors would see nothing new). For a hand edit, log it:
   python3 scripts/publish.py log --kind fix --slug bctf-q3-2026 --text "Plain one-line summary."
 Before pushing, `python3 scripts/publish.py check-changes` fails if public files changed but
-changes.json did not.
+changes.json did not, or if a changed bank page's Profitability text gives a figure rounded
+differently from its bridge chart. `python3 scripts/publish.py check-figures [--slug <slug>]`
+runs that figure check alone.
 """
 import argparse, html, json, os, re, shutil, subprocess, sys
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
+from decimal import Decimal, ROUND_HALF_UP
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "reports.json")
@@ -425,11 +428,143 @@ def cmd_check_changes(a):
     changed = {f for f in git("diff", "--name-only", base) + git("ls-files", "--others", "--exclude-standard") if f}
     public = sorted(f for f in changed
                     if not f.startswith(PRIVATE_PATHS) and "__pycache__" not in f and f not in ("changes.json",))
+    banks = sorted({f.split("/")[0] for f in public if "/" in f
+                    and os.path.exists(os.path.join(ROOT, f.split("/")[0], "report.html"))})
+    failed = []
+    if banks:
+        print("Checking profit text against the bridge chart on changed pages:")
+        failed = figure_check(banks)
     if public and "changes.json" not in changed:
         sys.exit("These public files changed but changes.json did not:\n  " + "\n  ".join(public[:20])
                  + "\nLog the change: python3 scripts/publish.py log --kind fix|site|update|report "
-                   "[--slug <slug>] --text \"...\"")
+                   "[--slug <slug>] --text \"...\""
+                 + (f"\nProfit text and bridge chart also disagree on: {', '.join(failed)}." if failed else ""))
+    if failed:
+        sys.exit("Profit text and bridge chart disagree on: " + ", ".join(failed)
+                 + ". Fix report.html, log the fix and rebuild before pushing.")
     print("Changes log is up to date." if public else "No public files changed.")
+
+
+# ---- Profit text vs bridge chart -----------------------------------------------------------
+# The Profitability paragraph and the net income bridge chart are written separately, so the
+# same figure can come out rounded two ways (SVBT and BSFO on Dec 11, NASB on Dec 21). This
+# check reads the paragraph above the bridge chart, rounds each bridge figure the way the
+# chart's own JavaScript does (toFixed, on the exact value) and fails when a dollar figure in
+# the text is a near miss of a chart figure: off by one or two in its last digit.
+
+UNIT = {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "billion": 1e9}
+MONEY = re.compile(r"\$\s?(\d[\d,]*(?:\.\d+)?)\s?(thousand|million|billion|[KMB])?(?![A-Za-z])")
+
+
+def js_fixed(x, d):
+    """Number.prototype.toFixed(d) on a positive float: round its exact binary value half up."""
+    return Decimal(x).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP)
+
+
+def report_data(src):
+    i = src.find("const D=")
+    if i < 0:
+        return None
+    try:
+        return json.JSONDecoder().raw_decode(src, i + len("const D="))[0]
+    except ValueError:
+        return None
+
+
+def find_key(obj, key):
+    if isinstance(obj, dict):
+        if key in obj:
+            return obj[key]
+        obj = list(obj.values())
+    if isinstance(obj, list):
+        for v in obj:
+            r = find_key(v, key)
+            if r is not None:
+                return r
+    return None
+
+
+def check_report_figures(slug):
+    """Return (problems, note) for one bank folder. note explains a page that can't be checked."""
+    path = os.path.join(ROOT, slug, "report.html")
+    if not os.path.exists(path):
+        return [], "no report.html"
+    src = open(path, encoding="utf-8").read()
+    data = report_data(src)
+    bridge = find_key(data, "net_income_bridge") or find_key(data, "net_income_bridge_k")
+    m = re.search(r"<h2>Profitability</h2>(.*?)<div id=\"c-bridge\"", src, re.S)
+    if not bridge or not m:
+        return [], "older layout with no standard profit bridge chart; not checked"
+    div = re.search(r'"\$"\+\(Math\.abs\(b\[1\]\)/(1e6|1000)\)\.toFixed\(2\)\+"M"', src)
+    if not div:
+        return [], "bridge chart labels in an unknown format; not checked"
+    per = 1 if div.group(1) == "1e6" else 1000      # bridge values are in dollars or in thousands
+    chart_div = float(div.group(1))
+    # Every amount the chart stands for: each bar and total (labelled on the chart), and the
+    # change between the first and last total (not labelled, but the text always gives it).
+    figs, run = [], 0
+    for label, v, kind in bridge:
+        figs.append((label, abs(v), True))
+        run = v if kind == "total" else run + v
+    totals = [v for _, v, k in bridge if k == "total"]
+    end = totals[-1] if len(totals) > 1 else run
+    figs.append(("change in net income", abs(end - totals[0]), False))
+
+    def ok_values(v, shown, u, d):
+        """Text roundings that agree with this figure: the chart's own label at its precision,
+        otherwise the exact amount rounded half up (or the way JavaScript would)."""
+        if shown and u == 1e6 and d == 2:
+            return {js_fixed(v / chart_div, 2)}
+        q = Decimal(1).scaleb(-d)
+        exact = (Decimal(int(round(v * per))) / Decimal(int(u))).quantize(q, rounding=ROUND_HALF_UP)
+        return {exact, js_fixed(v * per / u, d)}
+
+    text = re.sub(r"<[^>]+>", " ", m.group(1))
+    text = html.unescape(re.sub(r"\s+", " ", text))
+    problems = []
+    for mm in MONEY.finditer(text):
+        num, unit = mm.group(1).replace(",", ""), (mm.group(2) or "").lower()
+        if not unit:
+            continue                                  # bare dollar amounts (share prices, per-share) aren't chart figures
+        u = UNIT[unit]
+        d = len(num.split(".")[1]) if "." in num else 0
+        t = Decimal(num)
+        if any(t in ok_values(v, shown, u, d) for _, v, shown in figs):
+            continue
+        step = Decimal(1).scaleb(-d)
+        near = min(figs, key=lambda f: abs(Decimal(f[1] * per / u) - t))
+        should = sorted(ok_values(near[1], near[2], u, d))[0]
+        if abs(should - t) <= 2 * step:
+            where = (f"the chart shows {near[0]} as ${js_fixed(near[1] / chart_div, 2)}M" if near[2]
+                     else f"the chart's {near[0]} works out to ${should}{mm.group(2)}")
+            problems.append(f'text says "{mm.group(0).strip()}" but {where}')
+    return problems, None
+
+
+def figure_check(slugs):
+    """Print each page's result; return the slugs that failed."""
+    failed = []
+    for slug in slugs:
+        problems, note = check_report_figures(slug)
+        if note:
+            print(f"{slug}: skipped ({note})")
+        elif problems:
+            failed.append(slug)
+            print(f"{slug}: FAIL")
+            for pr in problems:
+                print("  - " + pr)
+        else:
+            print(f"{slug}: PASS")
+    return failed
+
+
+def cmd_check_figures(a):
+    slugs = a.slug or [r["slug"] for r in load()]
+    failed = figure_check(slugs)
+    if failed:
+        sys.exit("Profit text and bridge chart disagree on: " + ", ".join(failed)
+                 + ".\nChange the figure in report.html to the chart's figure, log the fix, "
+                   "rebuild and check again.")
 
 
 def check_sizes():
@@ -600,6 +735,9 @@ if __name__ == "__main__":
     lg.add_argument("--slug", help="Bank page the change is on, if one")
     lg.add_argument("--date", help="YYYY-MM-DD, default today (U.S. Eastern)")
     lg.set_defaults(fn=cmd_log)
+    cf = sp.add_parser("check-figures", help="Check that profit text figures match the bridge chart")
+    cf.add_argument("--slug", action="append", help="Bank page(s) to check; default every bank")
+    cf.set_defaults(fn=cmd_check_figures)
     cc = sp.add_parser("check-changes", help="Before pushing: fail if public files changed but changes.json did not")
     cc.add_argument("--base", default="origin/main")
     cc.set_defaults(fn=cmd_check_changes)
